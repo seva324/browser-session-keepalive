@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS launchd LaunchAgent template for twice-daily browser session keepalive.
+  Install to: ~/Library/LaunchAgents/com.example.session-keepalive.plist
+  Load with:  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.session-keepalive.plist
+
+  Linux cron equivalent (08:10 and 20:30 daily):
+    10 8,20 * * * cd /path/to/project && /path/to/project/.venv/bin/python scripts/session_auth.py keepalive --json >> /path/to/project/logs/keepalive.log 2>&1
+
+  Linux systemd user timer equivalent (OnCalendar):
+    OnCalendar=*-*-* 08,20:10:00
+    RandomizedDelaySec=120
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>com.example.session-keepalive</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/path/to/project/.venv/bin/python</string>
+        <string>/path/to/project/scripts/session_auth.py</string>
+        <string>keepalive</string>
+        <string>--json</string>
+    </array>
+    <key>WorkingDirectory</key><string>/path/to/project</string>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Hour</key><integer>8</integer>
+            <key>Minute</key><integer>10</integer>
+        </dict>
+        <dict>
+            <key>Hour</key><integer>20</integer>
+            <key>Minute</key><integer>30</integer>
+        </dict>
+    </array>
+    <key>StandardOutPath</key><string>/path/to/project/logs/keepalive.log</string>
+    <key>StandardErrorPath</key><string>/path/to/project/logs/keepalive.err.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONIOENCODING</key><string>utf-8</string>
+        <key>LANG</key><string>en_US.UTF-8</string>
+    </dict>
+</dict>
+</plist>
