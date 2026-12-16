@@ -41,7 +41,7 @@ browser-session-keepalive/
 ├── LICENSE
 ├── .gitignore
 └── references/
-    ├── pitfalls-and-patterns.md                 # 12 个真实生产踩坑与对照模式
+    ├── pitfalls-and-patterns.md                 # 13 个真实生产踩坑与对照模式
     └── templates/
         ├── session_auth.py                      # 可复用 Playwright 持久化 Profile / 锁 / 保活模板
         └── keepalive.plist.example              # macOS launchd 与 Linux cron/systemd 模板

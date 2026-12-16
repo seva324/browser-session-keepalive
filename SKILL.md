@@ -97,6 +97,6 @@ description: >
 
 ## 五、按需参考资料
 
-- 12 个真实踩坑与对照模式：[`references/pitfalls-and-patterns.md`](references/pitfalls-and-patterns.md)
+- 13 个真实踩坑与对照模式：[`references/pitfalls-and-patterns.md`](references/pitfalls-and-patterns.md)
 - 可直接复用的 Python Playwright 保活认证模板：[`references/templates/session_auth.py`](references/templates/session_auth.py)
 - macOS `launchd` / Linux `cron` 定时保活配置模板：[`references/templates/keepalive.plist.example`](references/templates/keepalive.plist.example)
